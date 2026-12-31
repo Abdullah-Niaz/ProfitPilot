@@ -14,7 +14,7 @@ From `client`: `npm run dev`, then open http://localhost:5173.
 
 Sign in with the local credentials in `server/.demo-login.txt`. This file is ignored by Git. Seeding is additive, never deletes records, and leaves an existing demo account unchanged. Sample data: 6 clients, 6 projects, 18 invoices, 12 payments and 18 expenses across six months.
 
-After restarting Windows, run `npm run demo:setup` to restart the demo MongoDB process. The data is under ignored `.local/mongo-demo`. Do not use this loopback-only, unauthenticated database for production.
+After initial setup, `npm start` and `npm run dev` restart the existing demo database automatically in development when the demo URI is unchanged. Set `MONGOD_BINARY` to a compatible MongoDB server executable or place it at `.local/mongod.exe` on Windows. The test suite uses the same executable lookup. The data is under ignored `.local/mongo-demo`. Do not use this loopback-only, unauthenticated database for production.
 
 ## Invitations and account recovery
 

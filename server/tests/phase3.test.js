@@ -1,3 +1,4 @@
+import { mongoBinary } from '../src/config/demo.js';
 import MailJob from '../src/models/MailJob.js';
 import {deliverNext} from '../src/services/mail.service.js';
 import {sharedRateLimit} from '../src/middlewares/rateLimit.middleware.js';
@@ -6,7 +7,6 @@ import {before, after, test} from 'node:test';
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {mkdtemp, rm} from 'node:fs/promises';
-import {existsSync} from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import net from 'node:net';
@@ -49,7 +49,7 @@ async function call(route, { actor = ownerActor, method = 'GET', body, headers =
 }
 
 before(async () => {
-  const binary = process.env.MONGOD_BINARY || ['C:/Program Files/MongoDB/Server/9.0/bin/mongod.exe', 'C:/Program Files/MongoDB/Server/8.2/bin/mongod.exe'].find(existsSync) || 'mongod';
+  const binary = mongoBinary();
   folder = await mkdtemp(path.join(os.tmpdir(), 'financial-crm-phase3-'));
   const port = await freePort();
   mongo = spawn(binary, ['--dbpath', folder, '--port', String(port), '--bind_ip', '127.0.0.1', '--noauth', '--replSet', 'crmTest'], { stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });

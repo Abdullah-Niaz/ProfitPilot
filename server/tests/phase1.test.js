@@ -1,9 +1,9 @@
+import { mongoBinary } from '../src/config/demo.js';
 import { initializeReplicaSet } from './replicaSet.js';
 import {before, after, test} from 'node:test';
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {mkdtemp, rm} from 'node:fs/promises';
-import {existsSync} from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import net from 'node:net';
@@ -32,7 +32,7 @@ async function call(route,{actor,method='GET',body,headers={},cookie}={}) {
 }
 async function createActor(name){const r=await call('/auth/register',{method:'POST',body:{name,email:`${name}-${randomBytes(4).toString('hex')}@example.com`,password}});assert.equal(r.status,201,JSON.stringify(r.json));return {...r.json.data,cookie:r.cookie};}
 before(async()=>{
-  const binary=process.env.MONGOD_BINARY || ['C:/Program Files/MongoDB/Server/9.0/bin/mongod.exe','C:/Program Files/MongoDB/Server/8.2/bin/mongod.exe'].find(existsSync) || 'mongod';
+  const binary = mongoBinary();
   folder=await mkdtemp(path.join(os.tmpdir(),'financial-crm-phase1-'));
   const port=await freePort();
   mongo=spawn(binary,['--dbpath',folder,'--port',String(port),'--bind_ip','127.0.0.1','--noauth', '--replSet', 'crmTest'],{stdio:['ignore','pipe','pipe'],windowsHide:true});
