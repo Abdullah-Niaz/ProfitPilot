@@ -69,8 +69,8 @@ Install Git, Node.js with npm, and MongoDB Community Server. CI uses Node.js 20.
 ### 1. Install dependencies
 
 ```sh
-git clone https://github.com/Abdullah-Niaz/Financial-CRM-for-Agencies.git
-cd Financial-CRM-for-Agencies
+git clone https://github.com/Abdullah-Niaz/ProfitPilot.git
+cd ProfitPilot
 npm --prefix client ci
 cd server
 npm ci
